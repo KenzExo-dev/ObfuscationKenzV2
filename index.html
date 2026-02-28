@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<body style="background:#000;color:#0f0;font-family:monospace;padding:15px;text-align:center;">
+    <h3 style="color:#5865F2">OBFUSCATION BY KENZ 🛡️</h3>
+    <textarea id="inp" style="width:95%;height:100px;background:#111;color:#0f0;" placeholder="Paste Script..."></textarea>
+    <button onclick="p()" style="width:100%;padding:10px;margin-top:10px;background:#5865F2;color:#fff;">OBFUSCATION 🔥</button>
+    <div id="res" style="margin-top:15px;font-size:10px;word-break:break-all;color:#fff;background:#222;padding:5px;"></div>
+
+    <script>
+        function p() {
+            let s = document.getElementById('inp').value;
+            if(!s) return;
+            
+            // Pake Base64 murni biar Delta nggak bingung sama karakter Hex
+            let enc = btoa(unescape(encodeURIComponent(s)));
+            
+            // Format Lua yang paling disukai Delta Executor
+            let final = "--[[ Protected by OscateVip ]]\n";
+            final += "local _0xR4VENGPT = '" + enc + "';\n";
+            final += "loadstring(game:HttpGet('https://raw.githubusercontent.com/Rizky-Y/Base64-Lua/main/base64.lua'))(); -- Library bantuan\n";
+            final += "assert(loadstring(decode(_0xR4VENGPT)))()";
+
+            document.getElementById('res').innerText = final;
+        }
+    </script>
+</body>
